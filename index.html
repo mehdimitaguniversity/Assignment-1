@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SQA Login & Pythagorean Checker</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    width:320px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2d8cf0;
+}
+
+#message{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+#pythagoreanSection{
+    display:none;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="card">
+
+<div id="loginSection">
+
+<h2>Login</h2>
+
+<input id="username" placeholder="6 letter username">
+<input id="password" type="password" placeholder="Password must contain SWUSTCST">
+
+<button onclick="login()">Login</button>
+
+<p id="message"></p>
+
+</div>
+
+
+<div id="pythagoreanSection">
+
+<h2>Pythagorean Checker</h2>
+
+<input id="num1" type="number" placeholder="First number">
+<input id="num2" type="number" placeholder="Second number">
+<input id="num3" type="number" placeholder="Third number">
+
+<button onclick="check()">Check Numbers</button>
+
+<p id="result"></p>
+
+</div>
+
+</div>
+
+
+<script>
+
+function login(){
+
+let username=document.getElementById("username").value;
+let password=document.getElementById("password").value;
+
+let usernameValid=/^[A-Za-z]{6}$/.test(username);
+let passwordValid=password.includes("SWUSTCST");
+
+if(usernameValid && passwordValid){
+
+document.getElementById("message").style.color="green";
+document.getElementById("message").innerText="Login Successful";
+
+document.getElementById("loginSection").style.display="none";
+document.getElementById("pythagoreanSection").style.display="block";
+
+}else{
+
+document.getElementById("message").style.color="red";
+document.getElementById("message").innerText="Invalid Username or Password";
+
+}
+
+}
+
+
+function check(){
+
+let a=Number(document.getElementById("num1").value);
+let b=Number(document.getElementById("num2").value);
+let c=Number(document.getElementById("num3").value);
+
+let nums=[a,b,c].sort((x,y)=>x-y);
+
+let result=document.getElementById("result");
+
+if(nums[0]*nums[0]+nums[1]*nums[1]===nums[2]*nums[2]){
+
+result.style.color="green";
+result.innerText="These numbers form a Pythagorean Triple";
+
+}else{
+
+result.style.color="red";
+result.innerText="Not a Pythagorean Triple";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
